@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="1060" viewBox="0 0 180 1060">
+  <defs>
+    <g id="twig" fill="none" stroke-linecap="round">
+      <path stroke="#607c62" stroke-width="2" d="M0 0Q57-3 100 0"/>
+      <path id="needles" stroke="#52836e" stroke-width="1.6" d="M2 0l17-21M7 0l18-15M12 0l17-22M17 0l18-16M22 0l20-22M27 0l19-16M32 0l21-19M37 0l19-13M42 0l21-17M47 0l20-12M52 0l21-16M57 0l20-10M62 0l18-13M67 0l19-10M72 0l19-11M77 0l20-8M82 0l19-7M87 0l17-4M92 0l15-2"/>
+      <use href="#needles" transform="scale(1 -1)"/>
+    </g>
+    <radialGradient id="berry" cx=".28" cy=".25" r=".75">
+      <stop stop-color="#ffe4ba"/><stop offset=".32" stop-color="#be6251"/><stop offset="1" stop-color="#87352f"/>
+    </radialGradient>
+    <g id="spray">
+      <use href="#twig" transform="rotate(-73) scale(1.25)"/>
+      <use href="#twig" transform="rotate(-42) scale(1.35)"/>
+      <use href="#twig" transform="rotate(-9) scale(.93)"/>
+      <use href="#twig" transform="translate(48 -43) rotate(-17) scale(.78)"/>
+      <use href="#twig" transform="translate(36 -32) rotate(-77) scale(.7)"/>
+      <path fill="none" stroke="#916d3c" stroke-width="1.6" d="M0 0Q74 1 106-39M58-12l28-28M79-19l22-2"/>
+      <g fill="url(#berry)"><circle cx="87" cy="-41" r="7"/><circle cx="105" cy="-40" r="8"/><circle cx="102" cy="-24" r="7"/></g>
+    </g>
+  </defs>
+  <use href="#spray" opacity=".86" transform="translate(-12 625) rotate(-12) scale(1.2)"/>
+  <use href="#spray" opacity=".7" transform="translate(-18 595) scale(.85 -.85) rotate(-26)"/>
+</svg>

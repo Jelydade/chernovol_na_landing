@@ -1,0 +1,168 @@
+.layer {
+  position: relative;
+  height: 0;
+  pointer-events: none;
+  z-index: 4;
+  user-select: none;
+}
+.left,.right {
+  position:absolute;
+  top:0;
+  left:0;
+  width:clamp(100px,14vw,250px);
+}
+.right {left:auto;right:0;transform:scaleX(-1)}
+.wire {
+  position:absolute;
+  inset:0 0 auto;
+  display:flex;
+  height:clamp(32px,3vw,54px);
+}
+.wire svg {flex:1; min-width:0; overflow:visible}
+.wire ellipse {filter:drop-shadow(0 0 4px #ffae25)}
+@keyframes gleam {
+  50% {opacity:.65;fill:#ffd38b}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .wire ellipse {animation:gleam 3.8s ease-in-out infinite}
+  .wire g:nth-child(odd) ellipse {animation-delay:-1.9s}
+  .wire svg:nth-child(even) ellipse {animation-duration:4.7s}
+}
+@media(max-width:1199px){
+  .wire svg:nth-child(n+5){display:none}
+  .left,.right {width:9vw}
+}
+@media(max-width:740px){
+  .wire svg:nth-child(n+3){display:none}
+  .wire {height:24px}
+  .left,.right {width:clamp(55px,15vw,80px)}
+}
+@media (max-width:1350px) {
+  .layer[data-compact="true"] .wire {height:30px}
+  .layer[data-compact="true"] :is(.left,.right) {width:clamp(48px,calc(50vw - 548px),116px)}
+}
+
+.snow {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.snow svg {
+  position: absolute;
+  top: -30px;
+  filter: drop-shadow(0 1px 1px #365b5466);
+  animation: snowfall linear infinite;
+}
+.snow svg:nth-child(even) { top: auto; bottom: -30px; animation-name: snowfallAlt; }
+@keyframes snowfall {
+  from { transform: translate3d(-12px, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(20px, calc(50vh + 30px), 0) rotate(95deg); }
+  to { transform: translate3d(-12px, calc(100vh + 60px), 0) rotate(190deg); }
+}
+@keyframes snowfallAlt {
+  from { transform: translate3d(10px, calc(-100vh - 60px), 0) rotate(160deg); }
+  50% { transform: translate3d(-24px, calc(-50vh - 30px), 0) rotate(80deg); }
+  to { transform: translate3d(10px, 0, 0) rotate(0deg); }
+}
+@media (max-width:740px) {
+  .snow svg:nth-child(n+19) { display:none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .snow { display:none; }
+}
+
+.bauble {
+  position:fixed;
+  z-index:18;
+  right:clamp(12px,2vw,32px);
+  bottom:calc(16px + env(safe-area-inset-bottom));
+  width:clamp(48px,5vw,64px);
+  padding:0;
+  background:none;
+  border:none;
+  border-radius:50%;
+  cursor:pointer;
+}
+.bauble svg {
+  display:block;
+  transform-origin:50% 8%;
+  filter:drop-shadow(0 5px 6px #143f3838);
+}
+.bauble span {
+  position:absolute;
+  right:110%;
+  top:30%;
+  pointer-events:none;
+  background:var(--sage-dark);
+  color:white;
+  white-space:nowrap;
+  padding:8px 12px;
+  border-radius:12px;
+  font-size:14px;
+  opacity:0;
+}
+.bauble:focus-visible span {opacity:1}
+@media (hover:hover) { .bauble:hover span {opacity:1} }
+.postcard {
+  width:min(420px,92vw);
+  max-height:90dvh;
+  margin:auto;
+  padding:0;
+  border:0;
+  border-radius:22px;
+  color:var(--text);
+  background:var(--surface);
+  box-shadow:0 20px 70px #112c2440;
+}
+.postcard::backdrop {background:#0e302aa6}
+.paper {text-align:center; padding-bottom:22px}
+.landscape {display:block; width:100%; background:linear-gradient(#104637,#719c86)}
+.paper h2 {margin:14px 0 0; font:normal 32px Georgia,serif;color:var(--sage-dark)}
+.paper p {margin:0; padding:16px 7%; line-height:1.55; min-height:9em; display:grid;place-items:center;text-wrap:balance}
+.postcard button {cursor:pointer;border:none; font:inherit;min-height:44px}
+.postcard .close {
+  position:absolute;
+  top:6px;right:6px;
+  width:44px;
+  border-radius:50%;
+  background:#154b40;
+  color:white;
+  font-size:28px;
+}
+.again {background:var(--sage);color:white;border-radius:24px;padding:0 24px}
+.again:hover {background:var(--sage-dark)}
+@keyframes swing {25%{transform:rotate(13deg)} 65%{transform:rotate(-9deg)} 85%{transform:rotate(4deg)}}
+@keyframes reveal {from {opacity:0;transform:translateY(7px)}}
+@media(prefers-reduced-motion:no-preference) {
+  .bauble:is(:hover,:focus-visible) svg, .bauble:has(~ dialog[open]) svg {animation:swing 1s ease-in-out}
+  .postcard[open],.paper p {animation:reveal .35s ease-out}
+}
+.paper h2 { padding-inline:16px; text-wrap:balance; }
+
+/* Only the seasonal layer opts a page into the illustrated margins. */
+div:has(> .layer) { position:relative; }
+.edges {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:3;
+  overflow:hidden;
+}
+.edges::before, .edges::after {
+  content:"";
+  position:absolute;
+  top:180px;
+  bottom:0;
+  width:clamp(18px,calc(50vw - 548px),190px);
+  background:url("./winter-border.svg") left top / clamp(116px,12vw,180px) auto repeat-y;
+}
+.edges::before {left:0}
+.edges::after {right:0; transform:scaleX(-1); top:260px; background-position:left -145px}
+@media (max-width:1220px) {
+  .edges::before, .edges::after {
+    opacity:.7;
+    background-size:84px auto;
+    mask-image:linear-gradient(to right,black 45%,transparent);
+  }
+}
