@@ -1,3 +1,4 @@
+import { Snowfall } from "./Snowfall";
 import { WinterWish } from "./WinterWish";
 import s from "./NewYear.module.css";
 
@@ -42,43 +43,6 @@ function Corner({ right = false }) {
         </g>
       ))}
     </svg>
-  );
-}
-
-const crystalArms = [
-  "M0 0V-22 M-4-18L0-14L4-18 M-6-14L0-8L6-14 M-4-2L0-7L4-2",
-  "M0 0V-21 M0-21L-3-16L0-12L3-16Z M-6-13L0-7L6-13 M-3-5H3",
-  "M0 0V-22 M-5-17L0-12L5-17 M-6-10L0-6L6-10 M-6-13V-10H-9 M6-13V-10H9",
-];
-
-function Snowfall() {
-  return (
-    <div className={s.snow}>
-      {Array.from({ length: 42 }, (_, i) => {
-        // Stable positions and phases for server rendering and hydration.
-        const duration = 14 + (i * 7) % 13;
-        const size = 15 + (i * 5) % 11;
-        return (
-          <span
-            key={i}
-            style={{
-              left: `${(i * 61.803 + 3) % 100}%`,
-              ["--fall-time" as string]: `${duration}s`,
-              opacity: 0.65 + (i % 5) * 0.08,
-              ["--fall-delay" as string]: `-${duration * ((i * i * 13 + i * 7 + 9) % 101) / 101}s`,
-            }}
-          >
-            <svg viewBox="-24 -24 48 48" width={size} height={size}
-              fill="none" stroke="white" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-              {Array.from({ length: 6 }, (_, ray) => (
-                <path key={ray} d={crystalArms[i % crystalArms.length]} transform={`rotate(${ray * 60})`} />
-              ))}
-              <circle r="2" fill="white" />
-            </svg>
-          </span>
-        );
-      })}
-    </div>
   );
 }
 

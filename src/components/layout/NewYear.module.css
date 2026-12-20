@@ -54,6 +54,7 @@
   top:0;
   animation:snowfall var(--fall-time) linear var(--fall-delay) infinite;
 }
+.snow[data-driven] span { animation:none; }
 .snow svg {
   display:block;
   filter:drop-shadow(0 1px 1px #254d4799);
