@@ -54,38 +54,29 @@ const crystalArms = [
 function Snowfall() {
   return (
     <div className={s.snow}>
-      <svg width="0" height="0" style={{ display: "none" }}>
-        <defs>
-          {crystalArms.map((arm, variant) => (
-            <g key={arm} id={`winter-crystal-${variant}`} fill="none" stroke="white"
-              strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              {Array.from({ length: 6 }, (_, ray) => (
-                <path key={ray} d={arm} transform={`rotate(${ray * 60})`} />
-              ))}
-              <circle r="2" fill="white" />
-            </g>
-          ))}
-        </defs>
-      </svg>
       {Array.from({ length: 42 }, (_, i) => {
         // Stable positions and phases for server rendering and hydration.
         const duration = 14 + (i * 7) % 13;
-        const size = 16 + (i * 5) % 13;
+        const size = 15 + (i * 5) % 11;
         return (
-          <svg
+          <span
             key={i}
-            viewBox="-24 -24 48 48"
-            width={size}
-            height={size}
             style={{
               left: `${(i * 61.803 + 3) % 100}%`,
-              opacity: 0.52 + (i % 5) * 0.09,
+              ["--snow-start" as string]: `${(i * 43 + 8) % 97}%`,
+              opacity: 0.65 + (i % 5) * 0.08,
               animationDuration: `${duration}s`,
-              animationDelay: `-${duration * ((i * 37 + 9) % 101) / 101}s`,
+              animationDelay: `-${duration * ((i * i * 13 + i * 7 + 9) % 101) / 101}s`,
             }}
           >
-            <use href={`#winter-crystal-${i % crystalArms.length}`} />
-          </svg>
+            <svg viewBox="-24 -24 48 48" width={size} height={size}
+              fill="none" stroke="white" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+              {Array.from({ length: 6 }, (_, ray) => (
+                <path key={ray} d={crystalArms[i % crystalArms.length]} transform={`rotate(${ray * 60})`} />
+              ))}
+              <circle r="2" fill="white" />
+            </svg>
+          </span>
         );
       })}
     </div>
