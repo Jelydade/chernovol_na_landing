@@ -63,10 +63,9 @@ function Snowfall() {
             key={i}
             style={{
               left: `${(i * 61.803 + 3) % 100}%`,
-              ["--snow-start" as string]: `${(i * 43 + 8) % 97}%`,
+              ["--fall-time" as string]: `${duration}s`,
               opacity: 0.65 + (i % 5) * 0.08,
-              animationDuration: `${duration}s`,
-              animationDelay: `-${duration * ((i * i * 13 + i * 7 + 9) % 101) / 101}s`,
+              ["--fall-delay" as string]: `-${duration * ((i * i * 13 + i * 7 + 9) % 101) / 101}s`,
             }}
           >
             <svg viewBox="-24 -24 48 48" width={size} height={size}

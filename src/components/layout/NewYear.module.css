@@ -51,19 +51,16 @@
 .snow span {
   position:absolute;
   line-height:0;
-  top:var(--snow-start);
+  top:0;
+  animation:snowfall var(--fall-time) linear var(--fall-delay) infinite;
 }
 .snow svg {
   display:block;
   filter:drop-shadow(0 1px 1px #254d4799);
 }
-@media (prefers-reduced-motion:no-preference) {
-  .snow span {
-    top:0;
-    animation-name:snowfall;
-    animation-timing-function:linear;
-    animation-iteration-count:infinite;
-  }
+@keyframes gentleFall {
+  from { transform:translate3d(0,-30px,0); }
+  to { transform:translate3d(0,calc(100vh + 30px),0); }
 }
 @keyframes snowfall {
   from { transform:translate3d(-12px,-30px,0) rotate(0deg); }
@@ -74,6 +71,11 @@
   .snow span:nth-child(n+19) { display:none; }
 }
 @media (prefers-reduced-motion:reduce) {
+  .snow span {
+    animation-name:gentleFall;
+    animation-duration:calc(var(--fall-time) * 2);
+    animation-delay:calc(var(--fall-delay) * 2);
+  }
   .snow span:nth-child(n+10) { display:none; }
 }
 
